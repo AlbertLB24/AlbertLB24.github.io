@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Research | Albert Lopez Bruch</title>
+  <title>Research, talks and teaching | Albert Lopez Bruch</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -11,13 +11,14 @@
     <a class="monogram" href="index.html" aria-label="Albert Lopez Bruch, home">ALB</a>
     <nav aria-label="Main">
       <a href="index.html">About</a>
-      <a href="research.html" aria-current="page">Research</a>
-      <a href="teaching.html">Teaching</a>
+      <a href="#research" aria-current="location">Research</a>
+      <a href="#talks">Talks</a>
+      <a href="#teaching">Teaching</a>
     </nav>
   </header>
 
-  <main>
-    <h1>Research</h1>
+  <main id="research">
+    <h1>Research, talks and teaching</h1>
     <section>
       <h2>Papers and preprints</h2>
       <h3>Nonabelian Fourier transforms for <i>p</i>-adic groups</h3>
@@ -37,7 +38,7 @@
       <p>Master’s dissertation at the University of Oxford, supervised by E. Victor Flynn (2023).</p>
     </section>
 
-    <section>
+    <section id="talks">
       <h2>Selected talks and posters</h2>
       <!-- For a new year, copy a whole year block and update its contents. -->
       <div class="year">
@@ -80,11 +81,47 @@
       <p>I co-organised <a href="https://y-rant.github.io/">Young Researchers in Algebraic Number Theory</a>
         at the University of Bristol in 2026 and the London Junior Number Theory Seminar in 2024–25.</p>
     </section>
+
+    <section id="teaching">
+      <h2>Teaching</h2>
+      <ul>
+        <li>Autumn 2026, <em>Rings and Modules</em>, King’s College London</li>
+        <li>Autumn 2026, <em>Algebra</em>, NYU London</li>
+        <li>Autumn 2026, <em>Calculus I</em>, NYU London</li>
+        <li>Autumn 2026, <em>Calculus II</em>, NYU London</li>
+        <li>Autumn 2026, <em>Calculus III</em>, NYU London</li>
+        <li>2026, <em>Groups and Symmetries</em>, King’s College London</li>
+        <li>2026, <em>Algebraic Number Theory</em>, King’s College London</li>
+        <li>Autumn 2025, <em>Introduction to Algebra</em>, King’s College London</li>
+        <li>2025, <em>Algebraic Number Theory</em>, King’s College London</li>
+        <li id="olympiads">2019–present, <em>Mathematical Olympiad training</em>, BarcelonaTech (UPC)</li>
+      </ul>
+    </section>
   </main>
 
   <footer>
     <a href="mailto:albert.lopez_bruch@kcl.ac.uk">albert.lopez_bruch@kcl.ac.uk</a>
     <span>King’s College London</span>
   </footer>
+
+  <script>
+    // Keep the menu in sync when someone scrolls between sections.
+    const links = [...document.querySelectorAll('nav a[href^="#"]')];
+    const sections = links.map(link => document.querySelector(link.hash));
+    const header = document.querySelector('header');
+    function highlightSection() {
+      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+      const current = atEnd ? links.length - 1 : sections.findLastIndex(
+        section => section.getBoundingClientRect().top <= header.offsetHeight + 60
+      );
+      links.forEach((link, index) => {
+        if (index === Math.max(0, current)) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    }
+    window.addEventListener('scroll', highlightSection, { passive: true });
+    window.addEventListener('resize', highlightSection);
+    highlightSection();
+  </script>
 </body>
 </html>

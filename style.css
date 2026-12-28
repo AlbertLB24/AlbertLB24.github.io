@@ -41,7 +41,13 @@ header, footer {
   padding: 1.5rem 0;
 }
 
-header { border-bottom: 1px solid var(--rule); }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: var(--paper);
+  border-bottom: 1px solid var(--rule);
+}
 header a { text-decoration: none; }
 .monogram { font: italic 1.85rem Georgia, serif; letter-spacing: -.05em; }
 nav { gap: clamp(.9rem, 3.5vw, 2.4rem); }
@@ -71,6 +77,13 @@ p:last-child { margin-bottom: 0; }
 .illustration { display: block; width: 100%; max-width: 22rem; margin: auto; }
 
 /* Research and teaching */
+html { scroll-padding-top: 6rem; }
+#research { scroll-margin-top: 6rem; }
+#research h1 { text-wrap: balance; }
+#teaching ul { margin: 0; padding-left: 1.25em; }
+#teaching li { text-wrap: pretty; }
+#teaching li + li { margin-top: .3em; }
+#teaching li::marker { color: var(--wine); }
 section { max-width: 47rem; margin-top: 2.5rem; }
 section + section { padding-top: 2.2rem; border-top: 1px solid var(--rule); }
 h2 { color: var(--wine); font-size: 1.78rem; margin-bottom: 1rem; }
@@ -100,8 +113,8 @@ p + h3 { margin-top: 1.4rem; }
   .talks span { display: block; margin: 1rem 0 .1rem; }
 }
 
-@media (max-width: 365px) {
-  header { font-size: .85rem; }
-  nav { gap: .7rem; }
-  .monogram { font-size: 1.25rem; }
+@media (max-width: 420px) {
+  header { font-size: .9rem; }
+  nav { width: 100%; gap: .4rem; }
+  .monogram { display: none; }
 }
