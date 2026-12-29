@@ -77,7 +77,21 @@ p:last-child { margin-bottom: 0; }
   gap: 7%;
   align-items: center;
 }
-.illustration { display: block; width: 100%; max-width: 22rem; margin: auto; }
+.portrait {
+  width: 100%;
+  max-width: 20rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 0;
+  margin: auto;
+}
+/* Show a 1000px square starting at (10, 120) in the 1200 x 1600 photo. */
+.portrait img {
+  display: block;
+  width: 120%;
+  height: auto;
+  margin: -12% 0 0 -1%;
+}
 
 /* Research and teaching */
 html { scroll-padding-top: 4.75rem; }
@@ -97,11 +111,11 @@ p + h3 { margin-top: 1.1rem; }
 #talks li + li { margin-top: .2em; }
 #talks sub { line-height: 0; }
 
-/* Let narrow screens stack the figure below the text. */
+/* Let narrow screens stack the portrait below the text. */
 @media (max-width: 760px) {
   body { width: 88%; }
   .about { display: block; }
-  .illustration { width: 54%; max-width: 14rem; margin-top: 2rem; }
+  .portrait { width: 68%; max-width: 15rem; margin-top: 1.5rem; }
 }
 
 @media (max-width: 540px) {
